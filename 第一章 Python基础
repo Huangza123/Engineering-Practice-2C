@@ -1,5 +1,372 @@
-1. Python基础语法===
-1.1 Hello Python
+# 工程实践2C｜Python基础（1）学习笔记
 
-1.2 标识符
-在Python语言中，标识符是变量、函数、类以、模块及其他对象的名称；由字母、数字和下划线组成。
+> 课程：工程实践2C
+> 授课教师：黄占鳌
+> 说明：本文档为本课配套自学资料，梳理课堂知识点、示例代码与课后练习，帮助大家夯实 Python 基础，为后续神经网络编程做准备。
+
+## 一、课程总体介绍
+
+### 1.1 课程学习目标
+
+1. 理解神经网络的基本原理
+2. 具备基础简单数学分析能力
+3. 熟练使用 Python 搭建、设计神经网络
+
+### 1.2 参考学习教材
+
+1. 原版：*Neural Network Design (2nd Edition)*，Martin T. Hagan 等
+2. 中文版：《神经网络设计》，张毅 译，机械工业出版社，2018
+
+
+## 二、Python 基础入门
+
+> 本章是整门课程的工具基础，后续神经网络代码全部依赖 Python，务必动手敲一遍示例代码。
+
+### 2.1 Python 环境安装
+
+两种常用安装方案，二选一：
+
+1. 原生 Python：官网 https://www.python.org/
+2. Anaconda（更推荐本课程使用）：https://www.anaconda.com/download
+
+> Anaconda 优势：自带 Spyder IDE，预装大量 AI、数据科学库，无需手动逐个安装依赖包。
+
+两种代码运行方式：
+
+1. 交互式编程：适合快速测试小段代码，输入一行执行一行
+2. IDE 脚本编程：把全部代码写在 `.py` 文件中统一运行，正式项目都用这种方式
+
+第一个程序 hello world：
+
+```python
+print("hello world")
+```
+
+### 2.2 Python 基础语法规则
+
+#### 2.2.1 标识符（变量、函数命名）
+
+- 组成：字母、数字、下划线
+- 限制：不能以数字开头；区分大小写
+- 合法：`a`、`a1`、`a1_`、`_a`
+- 非法：`1a`、`1_a`（数字开头，运行直接报错）
+
+#### 2.2.2 保留关键字
+
+Python 系统占用的特殊单词，不能用作变量名、函数名。
+
+`and`、`assert`、`break`、`class`、`continue`、`def`、`del`、`elif`、`else`、`except`、`exec`、`finally`、`for`、`from`、`global`、`if`、`import`、`in`、`is`、`lambda`、`not`、`or`、`pass`、`print`、`raise`、`return`、`try`、`while`、`with`、`yield`
+
+#### 2.2.3 缩进与换行
+
+Python 不靠大括号划分代码块，依靠缩进；缩进错误程序直接报错，约定使用 4 个空格。
+
+```python
+if True:
+    print('True')
+else:
+    print('False')
+```
+
+语句太长可以用反斜杠 `\` 换行续写：
+
+```python
+a, b, c = 1, 2, 3
+d = a + \
+    b + \
+    c
+```
+
+#### 2.2.4 注释
+
+```python
+# 单行注释，# 后面全部为注释内容
+
+"""
+多行注释
+可以写很多行说明文字
+"""
+```
+
+### 2.3 变量与五大标准数据类型
+
+变量的特点：
+
+- 不需要提前声明数据类型
+- 使用前必须赋值
+- 使用 `=` 赋值；支持链式赋值 `a = b = c`
+
+```python
+a = 1        # int 整数
+b = 2.0      # float 浮点数
+c = 'hello'  # string 字符串
+a = b = c
+print(a, b, c)
+```
+
+五大基础数据类型：
+
+| 类型 | 说明 | 示例 | 特性 |
+| --- | --- | --- | --- |
+| Numbers 数字 | 整数、浮点数 | `a = 1; b = 2.5` | 数值运算 |
+| String 字符串 | 文本 | `s = "hello"` | 不可修改 |
+| List 列表 | 有序集合 | `a = ['Hello', 'world', 1]` | 可变，支持索引切片、`append` 添加 |
+| Tuple 元组 | 有序集合 | `a = ('Hello', 'world', 1)` | 不可修改，只能读取 |
+| Dictionary 字典 | 键值对存储 | `a = {'key': 'value', 2: 1}` | 按键取值 |
+
+列表常用操作：
+
+```python
+a = ['Hello', 'world', 1]
+a[0] = 10           # 修改第 0 号元素
+a.append('test')    # 在末尾新增元素
+a[0:2]              # 切片，取下标 0、1
+a[-1]               # 取最后一个元素
+a[-3:]              # 取倒数 3 个元素
+```
+
+字典取值：
+
+```python
+a = {'key': 'value', 2: 1}
+print(a['key'])
+print(a[2])
+```
+
+### 2.4 常用运算符
+
+```python
+a, b = 2, 3
+```
+
+#### 2.4.1 算术运算符
+
+| 符号 | 含义 | 示例结果 |
+| --- | --- | --- |
+| `+` | 加 | 5 |
+| `-` | 减 | -1 |
+| `*` | 乘 | 6 |
+| `/` | 除 | 0.666… |
+| `**` | 幂运算 | 8 |
+| `%` | 取余数 | 2 |
+| `//` | 地板除（向下取整） | 0 |
+
+#### 2.4.2 比较运算符（返回 True/False）
+
+```python
+a == b    # False
+a >= b    # False
+a <= b    # True
+a > b     # False
+a < b     # True
+a != b    # True
+```
+
+#### 2.4.3 复合赋值运算符
+
+```python
+a = 2
+a += 1    # a = a + 1   -> 3
+a -= 1    # a = a - 1   -> 2
+a /= 2    # a = a / 2   -> 1.0
+a %= 2    # a = a % 2   -> 1.0
+```
+
+#### 2.4.4 逻辑运算符
+
+```python
+a, b = 0, 3
+a and b     # 0
+a or b      # 3
+a is not b  # True
+```
+
+#### 2.4.5 成员运算符
+
+判断元素是否属于序列：
+
+```python
+a = [1, 2, 3]
+1 in a      # True
+'1' in a    # False
+1 not in a  # False
+```
+
+### 2.5 流程控制：条件与循环
+
+#### 2.5.1 if‑else 条件分支
+
+```python
+a, b = 2, 3
+if a == b:
+    print('2=3')
+else:
+    print('2!=3')
+# 输出：2!=3
+```
+
+#### 2.5.2 while 循环（条件成立反复执行）
+
+```python
+a = 100
+while a != 0:
+    if a % 2 == 0:
+        print(a)
+    a -= 2
+# 输出 100, 98, 96 ... 2
+```
+
+#### 2.5.3 for 循环（搭配 range 遍历数字序列）
+
+```python
+# 写法 1
+for i in range(100, 0, -1):
+    if i % 2 == 0:
+        print(i)
+
+# 写法 2：直接设置步长 -2，代码更简洁
+for i in range(100, 0, -2):
+    print(i)
+```
+
+#### 2.5.4 循环控制关键字
+
+`break`：直接结束整个循环
+
+```python
+for i in range(100, 0, -1):
+    if i % 2 == 0:
+        print(i)
+        break
+# 打印 100 之后循环直接终止
+```
+
+`continue`：跳过本次循环剩余代码，直接进入下一轮
+
+```python
+for i in range(100, 0, -1):
+    if i % 2 == 0:
+        continue
+    print(i)
+# 只打印奇数
+```
+
+`pass`：空占位语句，什么都不执行，只用来补齐语法
+
+```python
+for i in range(100, 0, -1):
+    pass
+```
+
+### 2.6 函数、模块、面向对象基础
+
+#### 2.6.1 函数 def
+
+使用 `def` 定义函数，`return` 返回结果；支持三元表达式简写。
+
+```python
+# 完整写法
+def my_max(a, b):
+    if a > b:
+        return a
+    else:
+        return b
+
+# 简写版本
+def my_max(a, b):
+    return a if (a > b) else b
+```
+
+#### 2.6.2 模块
+
+一个 `.py` 文件就是一个模块，用来拆分项目代码。
+
+`utils.py`：
+
+```python
+def my_max(a, b):
+    return a if (a > b) else b
+```
+
+`test.py` 中导入并使用模块：
+
+```python
+# 方式 1
+from utils import my_max
+
+# 方式 2
+import utils
+```
+
+#### 2.6.3 面向对象基础
+
+定义类：
+
+```python
+class School:
+    '''类帮助说明文档'''
+    def __init__(self):
+        pass
+
+    def show_school(self):
+        print('this is a parent class')
+```
+
+实例化，创建对象：
+
+```python
+my_school = School()
+my_school.show_school()
+```
+
+类继承：
+
+```python
+class CuitSchool(School):
+    '''派生类，继承父类 School'''
+    def __init__(self, name, pos):
+        self.pos = pos
+        self.name = name
+
+    def show_school(self):
+        print(self.name, self.pos)
+```
+
+## 三、课堂练习（务必自己动手调试运行）
+
+### 练习 01‑1
+
+题目：打印 1‑100 之间，能够同时被 3 和 7 整除的整数。
+
+```python
+for i in range(1, 101):
+    if i % 3 == 0 and i % 7 == 0:
+        print(i)
+```
+
+### 练习 01‑2
+
+题目：一球从 100 米高度自由落下，每次落地反弹高度为原高度的 1/3；求第 10 次落地时一共经过多少米，第 10 次反弹多高。
+
+```python
+high = 100
+total_high, current_high = high, high
+for i in range(10):
+    print(f"当前反弹高度:{current_high}, 总路程:{total_high}")
+    current_high /= 3
+    total_high += current_high * 2
+```
+
+## 四、本节学习小结
+
+本节课覆盖 Python 基础核心：
+
+- 命名规则、缩进、注释等基础语法
+- 五大基础数据类型
+- 各类运算符
+- if 条件、while / for 循环，`break` / `continue` / `pass` 控制
+- 函数定义、模块导入、类与继承
+
+提示：不要只看代码，一定要动手敲代码运行，观察报错、修改调试，为后续手写神经网络打好编程基础。
+
+
